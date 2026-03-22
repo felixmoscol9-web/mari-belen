@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mari Belén 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd3a5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* botón */
+button{
+  padding:15px 25px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:white;
+  color:#ff4b7d;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* mensaje */
+#mensaje{
+  display:none;
+  margin-top:20px;
+  max-width:320px;
+  line-height:1.5;
+  font-size:20px;
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* flores */
+.flower{
+  position:absolute;
+  font-size:22px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);}
+  100%{transform:translateY(110vh);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Hola Mari Belén 💖</h1>
+<p>Hay algo que quiero decirte…</p>
+
+<button onclick="mostrar()">Haz clic aquí ✨</button>
+
+<div id="mensaje">
+  <p>No soy perfecto… pero lo que siento por ti es real 💖</p>
+  <p>Llegaste poco a poco… y te volviste importante 🌷</p>
+  <p>Pensar en ti se volvió mi momento favorito ✨</p>
+  <p>Y sin darme cuenta… me empezaste a gustar mucho 💕</p>
+  <p><strong>Mari Belén… me haces sentir algo muy bonito 💖</strong></p>
+</div>
+
+<audio id="musica" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function mostrar(){
+  document.getElementById("mensaje").style.display="block";
+  document.getElementById("musica").play();
+}
+
+// animación flores y corazones
+for(let i=0;i<40;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=Math.random()>0.5?"🌸":"💖";
+  f.style.left=Math.random()*100+"%";
+  f.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
